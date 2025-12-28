@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrian Simanjuntak | Portofolio Digital Futuristik</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- Variabel CSS Global --- */
+        :root {
+            --warna-primer: #0a0a2a; 
+            --warna-sekunder: #ffffff; 
+            --warna-aksen: #00e0ff; 
+            --warna-gradien-bg: linear-gradient(135deg, #100038, #0a0a2a);
+            --font-utama: 'Poppins', sans-serif;
+            --font-judul: 'Montserrat', sans-serif;
+            --blur-intensity: 10px;
+            --glass-background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- Reset & Dasar --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-utama);
+            background: var(--warna-gradien-bg);
+            color: var(--warna-sekunder);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-attachment: fixed; 
+        }
+
+        a { color: var(--warna-aksen); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: #4df8ff; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .section-title {
+            font-family: var(--font-judul);
+            font-size: 3em;
+            margin-bottom: 60px;
+            color: var(--warna-aksen);
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: ''; position: absolute; bottom: 0; left: 50%;
+            transform: translateX(-50%); width: 80px; height: 4px;
+            background-color: var(--warna-aksen); border-radius: 2px;
+        }
+
+        /* --- Header & Navigasi --- */
+        header {
+            background: rgba(0, 0, 0, 0.5);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-content { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+        .logo { font-family: var(--font-judul); font-size: 1.8em; font-weight: 700; color: var(--warna-aksen); letter-spacing: 1px; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 35px; }
+        .nav-links a { font-weight: 500; color: var(--warna-sekunder); text-transform: uppercase; position: relative; }
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: var(--warna-aksen);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .menu-toggle { display: none; flex-direction: column; justify-content: space-around; width: 30px; height: 25px; cursor: pointer; z-index: 1001; }
+        .menu-toggle span { width: 100%; height: 3px; background: var(--warna-aksen); border-radius: 10px; transition: all 0.3s linear; }
+
+        /* --- Hero Section --- */
+        section { padding: 100px 0; min-height: 100vh; display: flex; align-items: center; }
+        #hero { padding-top: 150px; text-align: center; flex-direction: column; justify-content: center; }
+        .hero-content h1 { font-family: var(--font-judul); font-size: 4.5em; margin-bottom: 5px; line-height: 1.1; }
+        .hero-content p { font-size: 1.8em; color: var(--warna-aksen); font-weight: 300; margin-bottom: 40px; }
+
+        .cta-button {
+            display: inline-block; background: var(--warna-aksen); color: var(--warna-primer);
+            padding: 15px 35px; border-radius: 50px; font-weight: 700; text-transform: uppercase;
+            transition: all 0.4s ease; box-shadow: 0 0 20px rgba(0, 224, 255, 0.4); border: none; cursor: pointer;
+        }
+        .cta-button:hover { background: #4df8ff; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 224, 255, 0.6); }
+
+        .hero-socials {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .hero-socials a {
+            font-size: 2em;
+            color: var(--warna-sekunder);
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+        }
+
+        .hero-socials a:hover {
+            color: var(--warna-aksen);
+            transform: translateY(-5px);
+            filter: drop-shadow(0 0 10px var(--warna-aksen));
+        }
+
+        /* --- Glassmorphism Card --- */
+        .glass-card {
+            background: var(--glass-background);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(var(--blur-intensity));
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        #about .content { display: flex; gap: 40px; align-items: center; }
+        .profile-pic { width: 250px; height: 250px; border-radius: 50%; object-fit: cover; border: 5px solid var(--warna-aksen); flex-shrink: 0; box-shadow: 0 0 20px rgba(0, 224, 255, 0.4); }
+
+        /* --- Skills Slider --- */
+        .skills-slider-wrapper { position: relative; overflow: hidden; }
+        .skills-slider { display: flex; gap: 30px; overflow-x: auto; scroll-behavior: smooth; padding: 20px; scrollbar-width: none;}
+        .skills-slider::-webkit-scrollbar { display: none; }
+        .skill-item { min-width: 320px; flex-shrink: 0; }
+        .skill-item h4 {font-size: 1.8em;font-weight: 600; margin-bottom: 8px;color: var(--warna-sekunder);}
+        .skill-item img { width: 100%; border-radius: 12px; margin-bottom: 15px; }
+        .progress-bar-container { height: 8px; background: #1a1a4a; border-radius: 10px; overflow: hidden; margin-top: 8px; }
+        .progress-bar { height: 100%; background: var(--warna-aksen); width: 100%; }
+        .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,224,255,0.2); border: none; font-size: 2rem; color: var(--warna-aksen); padding: 10px 16px; cursor: pointer; border-radius: 50%; backdrop-filter: blur(5px); z-index: 10; }
+        .slider-btn.left { left: 0; } .slider-btn.right { right: 0; }
+        .cert-link {display: inline-block;margin-top: 12px;font-size: 1.5em;font-weight: 600;color: var(--warna-aksen);transition: all 0.3s ease;}
+        .skills-cta-wrapper {display: flex;justify-content: center;margin-top: 30px;}
+
+        /* --- Portfolio Vertical Scroller --- */
+        .project-scroller-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 600px; 
+            overflow: hidden;
+            border: 1px solid rgba(0, 224, 255, 0.2);
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .project-vertical-wrapper {
+            height: 100%;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+        .project-vertical-wrapper::-webkit-scrollbar { display: none; }
+
+        .project-slide {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            scroll-snap-align: start;
+        }
+
+        .project-inner-card {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .project-img-box img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 224, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .project-text h3 { font-family: var(--font-judul); font-size: 2em; color: var(--warna-aksen); margin-bottom: 15px; }
+        .tag { display: inline-block; background: rgba(0, 224, 255, 0.1); color: var(--warna-aksen); font-size: 0.8em; padding: 4px 10px; border-radius: 4px; margin-right: 8px; margin-top: 10px; border: 1px solid rgba(0, 224, 255, 0.2); }
+
+        .vertical-controls {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 20;
+        }
+        .v-control-btn {
+            background: rgba(0, 224, 255, 0.1);
+            border: 1px solid var(--warna-aksen);
+            color: var(--warna-aksen);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .v-control-btn:hover { background: var(--warna-aksen); color: var(--warna-primer); }
+
+        /* --- Contact & Footer --- */
+        .contact-content { display: flex; gap: 50px; }
+        .contact-form, .contact-details { flex: 1; }
+        .contact-form input, .contact-form textarea {
+            width: 100%; padding: 12px; margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--warna-sekunder); border-radius: 8px;
+        }
+        footer { background-color: #05051a; text-align: center; padding: 25px 0; color: #888; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+
+        /* --- Responsivitas --- */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3.5em; }
+            #about .content, .contact-content { flex-direction: column; text-align: center; }
+            .project-inner-card { grid-template-columns: 1fr; text-align: center; }
+            .project-img-box img { height: 250px; }
+            .project-scroller-container { height: 750px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; right: 0; top: 0; height: 100vh; width: 70%;
+                background: var(--warna-primer); flex-direction: column;
+                justify-content: center; align-items: center; transform: translateX(100%);
+                transition: transform 0.3s ease-in; z-index: 1000;
+            }
+            .nav-links.nav-active { transform: translateX(0); }
+            .nav-links li { margin: 20px 0; }
+            .menu-toggle { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-content">
+            <span class="logo">DATA SCIENCE ENTHUSIAST</span>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span><span></span><span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home Page</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#portfolio">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container hero-content" data-aos="fade-up">
+                <p>Hi! My Name is Andrian Simanjuntak</p>
+                <h1>Welcome to My Portfolio</h1>
+                <p>I'm a Data Science Student at University of Surabaya</p>
+                
+                <a href="#portfolio" class="cta-button">Let's See My Project</a>
+
+                <div class="hero-socials" data-aos="fade-up" data-aos-delay="200">
+                    <a href="https://www.linkedin.com/in/andrian-simanjuntak-b67907333" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/andrian763" target="_blank" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-right">About Me</h2>
+                <div class="content glass-card" data-aos="fade-up" data-aos-delay="150">
+                    <img src="assets/img/Andrian Foto.jpg" alt="Foto Profil" class="profile-pic" data-aos="zoom-in">
+                    <div class="bio" data-aos="fade-left">
+                        <p>As a Data Science student with a passion for Machine Learning, I specialize in translating data patterns into meaningful narratives through statistical analysis and persuasive visualizations. I am proficient in using various programming languages and analytical tools to solve business challenges and support operational efficiency. With a strong attention to detail and excellent communication skills, I am committed to applying the latest analytical techniques in real-world projects.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-right">Work Experience</h2>
+                <div class="glass-card" data-aos="fade-up" style="margin-bottom: 50px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <h3 style="color: var(--warna-aksen); font-family: var(--font-judul);">Junior Data Scientist Division</h3>
+                            <p style="font-weight: 600; font-size: 1.1em;">PT Vinix Seven Aurum</p>
+                        </div>
+                        <span style="background: rgba(0, 224, 255, 0.2); padding: 5px 15px; border-radius: 20px; font-size: 0.9em;">Sept 2025 - Des 2025</span>
+                    </div>
+                    <ul style="margin-top: 15px; margin-left: 20px; color: #ccc;">
+                        <li>Conducted data analysis based on CRISP-DM methodology.</li>
+                        <li>Performed data cleaning, EDA, and produced dashboards via Google Looker Studio.</li>
+                        <li>Collaborated with teams and prepared final technical reports.</li>
+                    </ul>
+                </div>
+
+                <h2 class="section-title" data-aos="fade-right">Organization Experience</h2>
+                <div class="glass-card" data-aos="fade-up">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <h3 style="color: var(--warna-aksen); font-family: var(--font-judul);">Expert Staff Member</h3>
+                            <p style="font-weight: 600; font-size: 1.1em;">Himpunan Mahasiswa Sains Data</p>
+                        </div>
+                        <span style="background: rgba(0, 224, 255, 0.2); padding: 5px 15px; border-radius: 20px; font-size: 0.9em;">Jan 2024 - Mar 2024</span>
+                    </div>
+                    <ul style="margin-top: 15px; margin-left: 20px; color: #ccc;">
+                        <li>Facilitated religious and spiritual activities for student discipline.</li>
+                        <li>Planned academic and social activities within the association.</li>
+                        <li>Contributed to internal coordination and event execution, ensuring activities ran smoothly through effective teamwork and organizational support.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Skills & Certificates</h2>
+                <div class="skills-slider-wrapper">
+                    <button class="slider-btn left" id="skillLeft">&#10094;</button>
+                    <div class="skills-slider" id="skillsSlider">
+                        <div class="skill-item glass-card" data-aos="zoom-in">
+                            <img src="assets/img/sertif1.png" alt="Certificate">
+                            <h4>Problem Solving</h4>
+                            <div class="progress-bar-container"><div class="progress-bar"></div></div>
+                            <a href="https://drive.google.com/file/d/1N3dlr1-GlAdMVL1hMPEhDR1iX5Duzq7H/view?usp=sharing" class="cert-link">View Certificate →</a>
+                        </div>
+                        <div class="skill-item glass-card" data-aos="zoom-in" data-aos-delay="100">
+                            <img src="assets/img/sertif2.png" alt="Certificate">
+                            <h4>Data Communication</h4>
+                            <div class="progress-bar-container"><div class="progress-bar"></div></div>
+                            <a href="https://drive.google.com/file/d/11FL7q8sbfuG7uTK_vVTjPSZLsnf85V13/view?usp=sharing" class="cert-link">View Certificate →</a>
+                        </div>
+                        <div class="skill-item glass-card" data-aos="zoom-in" data-aos-delay="200">
+                            <img src="assets/img/sertif3.png" alt="Certificate">
+                            <h4>Emotional Intelligence</h4>
+                            <div class="progress-bar-container"><div class="progress-bar"></div></div>
+                            <a href="https://drive.google.com/file/d/1QSej1Uv3IU1eZwb2OGo1anWBGa04qSyL/view?usp=sharing" class="cert-link">View Certificate →</a>
+                        </div>
+                        <div class="skill-item glass-card" data-aos="zoom-in" data-aos-delay="300">
+                            <img src="assets/img/sertif4.png" alt="Certificate">
+                            <h4>Time Management</h4>
+                            <div class="progress-bar-container"><div class="progress-bar"></div></div>
+                            <a href="https://drive.google.com/file/d/1fDKdWg0rA28vT8dSqLu_p0aDZY7kwlu7/view?usp=sharing" class="cert-link">View Certificate →</a>
+                        </div>
+                        <div class="skill-item glass-card" data-aos="zoom-in" data-aos-delay="300">
+                            <img src="assets/img/sertif5.png" alt="Certificate">
+                            <h4>Professional Communication English</h4>
+                            <div class="progress-bar-container"><div class="progress-bar"></div></div>
+                            <a href="https://drive.google.com/file/d/16ZSu4Daucfq2b_Nju8mM81jeT1nuQLSE/view?usp=sharing" class="cert-link">View Certificate →</a>
+                        </div>
+                    </div>
+                    <button class="slider-btn right" id="skillRight">&#10095;</button>
+                </div>
+                <div class="skills-cta-wrapper">
+                    <a href="https://drive.google.com/drive/folders/1ew52zRDP00K2f4Ai47XdIVq6X-YXEs7q?usp=drive_link" target="_blank" class="cta-button"> View More Skills & Certificates </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-right">My Projects</h2>
+                
+                <div class="project-scroller-container glass-card" data-aos="zoom-in">
+                    <div class="vertical-controls">
+                        <button class="v-control-btn" id="scrollUp">▲</button>
+                        <button class="v-control-btn" id="scrollDown">▼</button>
+                    </div>
+
+                    <div class="project-vertical-wrapper" id="projectWrapper">
+                        <div class="project-slide">
+                            <div class="project-inner-card">
+                                <div class="project-img-box">
+                                    <img src="https://www.aihr.com/wp-content/uploads/Reasons-for-Employee-Attrition-social.png" alt="Project 1">
+                                </div>
+                                <div class="project-text">
+                                    <h3>Employee Attrition Analysis</h3>
+                                    <p> - Analyzed attrition risk of 1,470 employees using Python and Looker Studio following the CRISP-DM framework.</p>
+                                    <p> - Identified key resignation drivers (16.2% attrition rate), primarily influenced by low income levels and high overtime intensity.</p>
+                                    <p> - Developed an interactive executive dashboard to deliver proactive, data-driven retention strategies for management decision-making</p>
+                                    <div>
+                                        <span class="tag">Python</span>
+                                        <span class="tag">LookerStudio</span>
+                                        <span class="tag">Data Visualization</span>
+                                    </div>
+                                    <a href="https://1drv.ms/w/c/da2d5c45246f41d9/EQVmBYRCKTREigjAjCethTYBAegOC6B4N_Oj4XB1vqjyFw?e=pUd6si" class="cta-button" style="margin-top: 25px; padding: 10px 25px; font-size: 0.8em;">See Project</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-slide">
+                            <div class="project-inner-card">
+                                <div class="project-img-box">
+                                    <img src="https://ars.els-cdn.com/content/image/3-s2.0-B9780443215988000099-f06-03-9780443215988.jpg" alt="Project 2">
+                                </div>
+                                <div class="project-text">
+                                    <h3>Digital Pharmacy Database</h3>
+                                    <p>- Designed a normalized PostgreSQL relational database for a digital pharmacy system, managing users, doctors, medicines, orders, consultations, and transactions.</p>
+                                    <p>- Created ERD and normalization documentation (up to 3NF) to ensure data integrity, consistency, and efficient querying.</p>
+                                    <p>- Implemented SQL DDL, DML, and Stored Procedures to support real-world healthcare workflows and transactional operations.</p>
+                                    <div>
+                                        <span class="tag">PostgreSQL</span>
+                                        <span class="tag">SQL</span>
+                                        <span class="tag">Backend</span>
+                                        <span class="tag">Database Design</span>
+                                    </div>
+                                    <a href="https://docs.google.com/document/d/1vbGTHuumgk8nZ0feNUXTPJLV1h-N0I_BM9P5cUsUrxw/edit?usp=sharing" class="cta-button" style="margin-top: 25px; padding: 10px 25px; font-size: 0.8em;">See Project</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-slide">
+                            <div class="project-inner-card">
+                                <div class="project-img-box">
+                                    <img src="https://gurzu.com/img/gurzu/how-to-identify-spam-and-phishing-email-og-image-04.webp" alt="Project 3">
+                                </div>
+                                <div class="project-text">
+                                    <h3>Phishing & Spam Email Detection Web</h3>
+                                    <p>- Developed a Streamlit web app for phishing and spam email detection using a manually implemented Naive Bayes classifier with Gmail IMAP integration.</p>
+                                    <p>- Applied NLP preprocessing, Laplace smoothing, and log-likelihood modeling to ensure stable and accurate classification.</p>
+                                    <p>- Demonstrated expertise in machine learning fundamentals, NLP, and cybersecurity applications.</p>
+                                    <div>
+                                        <span class="tag">Python</span>
+                                        <span class="tag">Machine Learning</span>
+                                        <span class="tag">Streamlit</span>
+                                        <span class="tag">NLP</span>
+                                    </div>
+                                    <a href="https://docs.google.com/document/d/101OuvUOx93lLbGZSQC_ZXUGLOWdp-tyERQAXVp62aI0/edit?usp=sharing" class="cta-button" style="margin-top: 25px; padding: 10px 25px; font-size: 0.8em;">See Project</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-slide">
+                            <div class="project-inner-card">
+                                <div class="project-img-box">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR76_73hcnW5sozWaZf-x_rz1uC5fS9Awjzvg&s" alt="Project 4">
+                                </div>
+                                <div class="project-text">
+                                    <h3> Comment Classification on YouTube Live Chat</h3>
+                                    <p>- Built an NLP-based classification model to detect online gambling promotion comments from YouTube live chats using Python.</p>
+                                    <p>- Applied text preprocessing and TF-IDF/Word2Vec, comparing SVM and Random Forest, with 99.9% accuracy achieved by Random Forest + TF-IDF.</p>
+                                    <p>- Conducted sentiment analysis on replies to support automated content moderation insights</p>
+                                    <div>
+                                        <span class="tag">Word2Vec</span>
+                                        <span class="tag">YouTube API</span>
+                                        <span class="tag">SVM</span>
+                                    </div>
+                                    <a href="https://docs.google.com/document/d/1DMqolzZS6wffFKtQZkEV2_wZd3CSKeGxFn16NDnjMS0/edit?usp=sharing" class="cta-button" style="margin-top: 25px; padding: 10px 25px; font-size: 0.8em;">See Project</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+
+                <div class="skills-cta-wrapper" data-aos="fade-up" style="margin-top: 40px;">
+                    <a href="https://github.com/andrian763?tab=repositories" target="_blank" class="cta-button"> View More Projects </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-right">Contact Me</h2>
+                <div class="contact-content glass-card" data-aos="fade-up">
+                    <form class="contact-form" id="contactForm">
+                        <label>Name</label>
+                        <input type="text" name="name" required placeholder="Your Name">
+                        <label>Email</label>
+                        <input type="email" name="email" required placeholder="Your Email">
+                        <label>Message</label>
+                        <textarea name="message" required placeholder="Write your message..." rows="5"></textarea>
+                        <button type="submit" class="cta-button">Submit</button>
+                    </form>
+                    <div class="contact-details" data-aos="fade-left">
+                        <h4>Contact Details</h4>
+                        <p>Email: <a href="mailto:andriansimanjuntak763@gmail.com">andriansimanjuntak763@gmail.com</a></p>
+                        <p>WhatsApp: <a href="https://wa.me/6281331684076" target="_blank">+62 813 3168 4076</a></p>
+                        <p>Location: Surabaya, Indonesia</p>
+                        <br>
+                        <h4>Social Network</h4>
+                        <p>LinkedIn: <a href="https://www.linkedin.com/in/andrian-simanjuntak-b67907333" target="_blank">Andrian Simanjuntak</a></p>
+                        <p>GitHub: <a href="https://github.com/andrian763" target="_blank">andrian763</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ANDRIANPORTOFOLIO. HAPPY SCROLLING :]</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ duration: 800, once: false });
+
+            // Mobile Menu Toggle
+            const menuToggle = document.getElementById('mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('nav-active');
+                menuToggle.classList.toggle('toggle-active');
+            });
+
+            // Skills Slider (Horizontal)
+            const skillSlider = document.getElementById('skillsSlider');
+            document.getElementById('skillLeft').onclick = () => skillSlider.scrollLeft -= 350;
+            document.getElementById('skillRight').onclick = () => skillSlider.scrollLeft += 350;
+
+            // Project Vertical Scroller Logic
+            const projectWrapper = document.getElementById('projectWrapper');
+            const btnUp = document.getElementById('scrollUp');
+            const btnDown = document.getElementById('scrollDown');
+
+            btnUp.onclick = () => {
+                projectWrapper.scrollBy({ top: -projectWrapper.offsetHeight, behavior: 'smooth' });
+            };
+
+            btnDown.onclick = () => {
+                projectWrapper.scrollBy({ top: projectWrapper.offsetHeight, behavior: 'smooth' });
+            };
+        });
+    </script>
+</body>
+</html>
